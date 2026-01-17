@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Data Diri | Portfolio</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ================= DARK MODE ================= */
+body.dark {
+    background: #121212;
+    color: #eee;
+}
+
+body.dark .header,
+body.dark .sidebar,
+body.dark .product,
+body.dark .profile-box,
+body.dark .contact-box,
+body.dark .footer {
+    background: #1e1e1e;
+    border-color: #333;
+}
+
+body.dark a { color: #f1f1f1; }
+
+/* ================= ANIMATION ================= */
+.fade {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* ================= TOGGLE ================= */
+.toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background: #333;
+    color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* ================= PROFILE ================= */
+.profile-box {
+    text-align: center;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.profile-box:hover {
+    transform: translateY(-5px);
+}
+
+.profile-box img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #333;
+}
+
+.social-links a {
+    display: block;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #333;
+    color: white;
+}
+
+/* ================= SMOOTH ================= */
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body class="fade">
+
+<!-- DARK MODE BUTTON -->
+<div class="toggle" onclick="toggleDark()">🌙 Dark Mode</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h2 class="logo">MyPortfolio</h2>
+    <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</div>
+
+<!-- BANNER -->
+<div class="banner" id="home">
+    <h1>Melisa Mardotika</h1>
+    <p>Mahasiswa | Web Enthusiast | Creative Learner</p>
+</div>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar fade">
+
+    <div class="profile-box">
+        <img id="fotoProfil" src="c:\Users\ASV\Downloads\WhatsApp Image 2026-01-16 at 19.10.23.jpeg">
+        <input type="file" accept="image/*" onchange="previewFoto(event)">
+        <h3>Melisa Mardotika</h3>
+        <p>Mahasiswa</p>
+    </div>
+
+    <h3>Media Sosial</h3>
+<div class="social-links">
+    <a href="https://www.instagram.com/mrdtka_mlsa?igsh=MXg3NzFtZG9taHo4cg==" target="_blank">
+        📸 Instagram
+    </a>
+    <a href="https://github.com/usernamekamu" target="_blank">
+        💻 GitHub
+    </a>
+
+    <a href="mailto:melisaaa98877@email.com">
+        ✉️ Email
+    </a>
+</div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="content fade">
+
+    <div class="produk-section" id="profil">
+        <h3>Tentang Saya</h3>
+        <p>
+            Saya adalah mahasiswa yang tertarik pada dunia teknologi, khususnya
+            pengembangan web. Saya fokus pada desain yang modern, responsif,
+            dan pengalaman pengguna yang nyaman.
+        </p>
+    </div>
+
+    <div class="produk-section">
+        <h3>Keahlian</h3>
+        <div class="product-list">
+
+            <div class="product">
+                <span class="badge best">Best</span>
+                <h4>HTML</h4>
+                <p>Struktur web profesional</p>
+                <p class="price">Advanced</p>
+            </div>
+
+            <div class="product">
+                <h4>CSS</h4>
+                <p>UI modern & responsive</p>
+                <p class="price">Intermediate</p>
+            </div>
+
+            <div class="product">
+                <h4>Python</h4>
+                <p>Backend & logika</p>
+                <p class="price">Beginner</p>
+            </div>
+
+            <div class="product">
+                <h4>UI Design</h4>
+                <p>Desain user friendly</p>
+                <p class="price">Beginner</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="produk-section" id="kontak">
+        <h3>Kontak</h3>
+        <div class="contact-box">
+            <p><b>Email:</b> melisaaa98877@email.com</p>
+            <p><b>HP:</b> 087854044919</p>
+            <p><b>Alamat:</b> Lampung, Indonesia</p>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>&copy; 2026 | Portfolio Pribadi</p>
+</div>
+
+<!-- SCRIPT -->
+<script>
+function previewFoto(e){
+    const reader = new FileReader();
+    reader.onload = () => document.getElementById("fotoProfil").src = reader.result;
+    reader.readAsDataURL(e.target.files[0]);
+}
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
